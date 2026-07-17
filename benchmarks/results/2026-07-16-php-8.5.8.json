@@ -1,0 +1,28 @@
+{
+    "environment": {
+        "os": "Ubuntu 24.04",
+        "architecture": "x86_64",
+        "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+        "logical_cpus": 12,
+        "memory_bytes": 67139067904,
+        "php": "8.5.8",
+        "generator": "0.1.0",
+        "fixture_answers": 60
+    },
+    "protocol": {
+        "warmups": 3,
+        "measured_runs": 30,
+        "strategy": "fast",
+        "distinct_seeds": true
+    },
+    "completion_rate": 1.0,
+    "duration_ms": {"p50": 4.491712, "p95": 4.758477},
+    "fill_ratio": {"p50": 0.10204081632653061, "p95": 0.10204081632653061},
+    "checked_ratio": {"p50": 0.2, "p95": 0.2},
+    "intersections": {"p50": 1, "p95": 1},
+    "attempts": {"p50": 3, "p95": 3},
+    "nodes": {"p50": 927, "p95": 927},
+    "backtracks": {"p50": 0, "p95": 0},
+    "final_score": {"p50": 324834, "p95": 324836},
+    "peak_memory_bytes": 4194304
+}
