@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {dependencies: [lowest, current]}
+    steps:
+      - uses: actions/checkout@v5
+        with: {path: generator}
+      - uses: actions/checkout@v5
+        with: {repository: Crosseno/core, path: core}
+      - uses: actions/checkout@v5
+        with: {repository: Crosseno/lexicon, path: lexicon}
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '8.5', coverage: none, extensions: intl, tools: composer:v2}
+      - uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
+          working-directory: generator
+      - run: composer check
+        working-directory: generator
