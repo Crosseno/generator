@@ -1,6 +1,6 @@
 {
     "name": "crosseno/generator",
-    "description": "Deterministic bounded free-form and fixed-grid crossword generation for Crosseno.",
+    "description": "Deterministic, bounded free-form crossword generation and fixed-grid filling for Crosseno.",
     "type": "library",
     "license": "MIT",
     "repositories": [

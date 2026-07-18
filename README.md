@@ -1,6 +1,8 @@
 # Crosseno Generator
 
-Deterministic, bounded free-form crossword layout generation and fixed-grid filling for PHP 8.5. It depends only on `crosseno/core` and storage-neutral `crosseno/lexicon` interfaces.
+Deterministic, bounded free-form crossword generation and fixed-grid filling for Crosseno.
+
+The package requires PHP `^8.5` and depends only on `crosseno/core` and the storage-neutral interfaces in `crosseno/lexicon`.
 
 The public API provides `GenerationRequest`, `FixedGridRequest`, fixed-width `GenerationSeed`, `SearchBudget`, five versioned strategies, injected randomizer/cancellation/clock contracts, integer scoring, structured results, metadata, `LayoutGeneratorInterface`, and `GridFillerInterface`.
 
