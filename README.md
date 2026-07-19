@@ -8,6 +8,10 @@ The public API provides `GenerationRequest`, `FixedGridRequest`, fixed-width `Ge
 
 Free-form generation selects a bounded length-bucket pool, performs seed-ordered randomized restarts, starts centrally, enumerates exact cell crossings, rejects collisions and side/end adjacency, and retains the best connected result. Fixed-grid filling preserves blocks and prefilled symbols, derives deterministic slots, selects the most constrained slot, propagates crossing patterns, and backtracks within the same budgets.
 
+Generated entries retain the first stable-ordered candidate sense key so post-placement clue assignment can query a rich lexical catalog deterministically. Generator version `0.1.1` records this behavior in result metadata.
+
 Scores are millionths in `[0, 1_000_000]`; larger is better. See the architecture and ADRs for formulas, budget counters, interruption semantics, and capability mappings.
 
 Non-goals include language rules, SQLite access, clue lookup, CMS persistence, browser generation, and unbounded recursion.
+
+Ordinary applications should use `crosseno/builder` standard composition, which adds pack resolution, clue assignment, validation, quality evaluation, and complete-result guarantees. Direct generator use remains supported for custom workflows. See `crosseno/builder/examples/generate-english.php` for the real English stack.

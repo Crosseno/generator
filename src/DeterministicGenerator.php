@@ -43,7 +43,7 @@ use Crosseno\Lexicon\Record\AnswerRecord;
 
 final readonly class DeterministicGenerator implements LayoutGeneratorInterface, GridFillerInterface
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     private CompositeValidator $validator;
 
@@ -120,7 +120,7 @@ final readonly class DeterministicGenerator implements LayoutGeneratorInterface,
                 }
                 usort($options, self::comparePlacementOptions(...));
                 $chosen = $options[0];
-                $entries[] = new CrosswordEntry($chosen->record->answer, $chosen->placement);
+                $entries[] = self::entry($chosen->record, $chosen->placement);
                 $records[] = $chosen->record;
                 $used[$chosen->record->key->coreKey->value] = true;
                 $placementScore = max($placementScore, $chosen->score);
@@ -221,7 +221,7 @@ final readonly class DeterministicGenerator implements LayoutGeneratorInterface,
         $entries = [];
         $records = [];
         foreach ($assignments as $slotIndex => $record) {
-            $entries[] = new CrosswordEntry($record->answer, $slots[$slotIndex]->placement);
+            $entries[] = self::entry($record, $slots[$slotIndex]->placement);
             $records[] = $record;
         }
         $crossword = new Crossword($request->grid, $entries, DuplicatePlacementPolicy::Forbid, $request->resourceLimits);
@@ -272,11 +272,18 @@ final readonly class DeterministicGenerator implements LayoutGeneratorInterface,
                 $column = $direction === Direction::Horizontal ? intdiv($request->dimensions->columns - $length, 2) : intdiv($request->dimensions->columns - 1, 2);
                 $placement = new Placement(new Position($row, $column), $direction, $length, $request->resourceLimits);
 
-                return [$record, new CrosswordEntry($record->answer, $placement)];
+                return [$record, self::entry($record, $placement)];
             }
         }
 
         return null;
+    }
+
+    private static function entry(AnswerRecord $record, Placement $placement): CrosswordEntry
+    {
+        $sense = $record->senseKeys()[0] ?? null;
+
+        return new CrosswordEntry($record->answer, $placement, $sense?->coreKey);
     }
 
     /**
