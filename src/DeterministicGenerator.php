@@ -43,7 +43,7 @@ use Crosseno\Lexicon\Record\AnswerRecord;
 
 final readonly class DeterministicGenerator implements LayoutGeneratorInterface, GridFillerInterface
 {
-    public const VERSION = '0.1.1';
+    public const VERSION = '0.1.2';
 
     private CompositeValidator $validator;
 
@@ -281,7 +281,8 @@ final readonly class DeterministicGenerator implements LayoutGeneratorInterface,
 
     private static function entry(AnswerRecord $record, Placement $placement): CrosswordEntry
     {
-        $sense = $record->senseKeys()[0] ?? null;
+        $senses = $record->senseKeys();
+        $sense = \count($senses) === 1 ? $senses[0] : null;
 
         return new CrosswordEntry($record->answer, $placement, $sense?->coreKey);
     }

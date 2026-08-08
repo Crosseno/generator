@@ -8,7 +8,7 @@ The public API provides `GenerationRequest`, `FixedGridRequest`, fixed-width `Ge
 
 Free-form generation selects a bounded length-bucket pool, performs seed-ordered randomized restarts, starts centrally, enumerates exact cell crossings, rejects collisions and side/end adjacency, and retains the best connected result. Fixed-grid filling preserves blocks and prefilled symbols, derives deterministic slots, selects the most constrained slot, propagates crossing patterns, and backtracks within the same budgets.
 
-Generated entries retain the first stable-ordered candidate sense key so post-placement clue assignment can query a rich lexical catalog deterministically. Generator version `0.1.1` records this behavior in result metadata.
+Generated entries retain a sense key only when the candidate has exactly one sense. Polysemous sense selection is deferred to bounded post-placement clue assignment, preventing the generator from claiming an arbitrary sense or loading clue text in its search loop. Generator version `0.1.2` records this behavior in result metadata.
 
 Scores are millionths in `[0, 1_000_000]`; larger is better. See the architecture and ADRs for formulas, budget counters, interruption semantics, and capability mappings.
 
