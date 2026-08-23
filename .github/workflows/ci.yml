@@ -16,6 +16,10 @@ jobs:
         with: {repository: Crosseno/lexicon, path: lexicon}
       - uses: shivammathur/setup-php@v2
         with: {php-version: '8.5', coverage: none, extensions: intl, tools: composer:v2}
+      - name: Configure workspace repositories
+        run: |
+          composer config --global repositories.core "{\"type\":\"path\",\"url\":\"${GITHUB_WORKSPACE}/core\",\"options\":{\"symlink\":true,\"versions\":{\"crosseno/core\":\"0.1.0\"}}}"
+          composer config --global repositories.lexicon "{\"type\":\"path\",\"url\":\"${GITHUB_WORKSPACE}/lexicon\",\"options\":{\"symlink\":true,\"versions\":{\"crosseno/lexicon\":\"0.1.0\"}}}"
       - uses: ramsey/composer-install@v4
         with:
           dependency-versions: ${{ matrix.dependencies }}

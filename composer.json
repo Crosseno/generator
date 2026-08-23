@@ -3,10 +3,6 @@
     "description": "Deterministic, bounded free-form crossword generation and fixed-grid filling for Crosseno.",
     "type": "library",
     "license": "MIT",
-    "repositories": [
-        {"type": "path", "url": "../core", "options": {"symlink": true, "versions": {"crosseno/core": "0.1.0"}}},
-        {"type": "path", "url": "../lexicon", "options": {"symlink": true, "versions": {"crosseno/lexicon": "0.1.0"}}}
-    ],
     "require": {
         "php": "^8.5",
         "crosseno/core": "^0.1",
